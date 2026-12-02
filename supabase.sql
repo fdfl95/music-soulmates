@@ -61,7 +61,7 @@ declare
   v_id uuid;
 begin
   if (select count(*) from entries where bond_key = p->>'bond_key') >= 25 then
-    raise exception 'troppe iscrizioni con questa card';
+    raise exception 'too_many';
   end if;
   insert into entries (token_hash, bond_key,
     self_country, self_age, self_zodiac, self_moment, self_signup,
@@ -81,7 +81,7 @@ returns jsonb language plpgsql stable security definer set search_path = public 
 declare a entries;
 begin
   select * into a from entries where id = p_id and token_hash = sha256(convert_to(p_token, 'UTF8'));
-  if not found then raise exception 'iscrizione non trovata'; end if;
+  if not found then raise exception 'not_found'; end if;
   return jsonb_build_object(
     'matches', coalesce((select jsonb_agg(to_jsonb(m)) from find_matches(p_id) m), '[]'::jsonb),
     -- persone con la stessa card "legame" ma dati che non tornano (utile per scovare errori di battitura)

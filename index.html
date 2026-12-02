@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Anime Gemelle</title>
-<meta name="description" content="Carica le card anima gemella del tuo Wrapped e trova chi c'è dall'altra parte.">
+<title>Music Soulmates</title>
+<meta name="description" content="Upload your Wrapped soulmate cards and find out who's on the other side.">
 <style>
   :root {
     --bg: #121212; --surface: #1c1c1c; --surface-2: #262626; --line: #333;
@@ -52,66 +52,69 @@
   .linkbox input { flex: 1; min-width: 0; font-size: .85rem; }
   .banner { background: #2e2412; border: 1px solid #5c4520; color: var(--warn); padding: 10px 14px; border-radius: 12px; font-size: .9rem; margin-top: 20px; }
   footer { color: #777; font-size: .8rem; margin-top: 40px; text-align: center; }
+  .top { display: flex; justify-content: flex-end; margin-bottom: 24px; }
+  .top select { width: auto; margin: 0; padding: 6px 10px; font-size: .9rem; }
   [hidden] { display: none !important; }
   @media (max-width: 480px) { .grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 <main>
-  <h1>Chi è la tua <span>anima gemella</span> musicale?</h1>
-  <p class="lead">Il Wrapped ti dice che esiste, non chi è. Carica le tue due card: se anche l'altra persona carica le sue, vi ritrovate.</p>
-  <div id="demo-banner" class="banner" hidden>Modalità demo: i dati restano in questo browser. Configura Supabase in <code>config.js</code> per metterla online.</div>
+  <div class="top"><select id="lang" aria-label="Language"></select></div>
+  <h1 data-i18n-html="h1"></h1>
+  <p class="lead" data-i18n="lead"></p>
+  <div id="demo-banner" class="banner" data-i18n-html="demo" hidden></div>
 
   <section id="form-view">
     <div class="card">
-      <span class="step">Passo 1</span>
-      <h2>La card «Il vostro legame»</h2>
-      <p class="hint">Quella con i due artisti, il genere e gli artisti in comune. È uguale per entrambi: è la chiave per trovarvi.</p>
-      <label class="drop" data-kind="bond"><input type="file" accept="image/*"><div class="ph">🎧</div><span class="status">Tocca per caricare lo screenshot</span></label>
+      <span class="step" data-i18n="step" data-n="1"></span>
+      <h2 data-i18n="bondH"></h2>
+      <p class="hint" data-i18n="bondHint"></p>
+      <label class="drop" data-kind="bond"><input type="file" accept="image/*"><div class="ph">🎧</div><span class="status" data-i18n="upload"></span></label>
       <div class="grid">
-        <label>Primo artista<input type="text" name="artistA" required></label>
-        <label>Secondo artista<input type="text" name="artistB" required></label>
-        <label>Genere in comune<input type="text" name="genre" required></label>
-        <label>Artisti in comune<input type="number" name="count" min="1" max="999" required></label>
+        <label><span data-i18n="artistA"></span><input type="text" name="artistA" required></label>
+        <label><span data-i18n="artistB"></span><input type="text" name="artistB" required></label>
+        <label><span data-i18n="genre"></span><input type="text" name="genre" required></label>
+        <label><span data-i18n="count"></span><input type="number" name="count" min="1" max="999" required></label>
       </div>
     </div>
 
     <div class="card">
-      <span class="step">Passo 2</span>
-      <h2>La card «La tua anima gemella musicale»</h2>
-      <p class="hint">Quella con città, età e segno. Descrive l'altra persona.</p>
-      <label class="drop" data-kind="soul"><input type="file" accept="image/*"><div class="ph">🌍</div><span class="status">Tocca per caricare lo screenshot</span></label>
+      <span class="step" data-i18n="step" data-n="2"></span>
+      <h2 data-i18n="soulH"></h2>
+      <p class="hint" data-i18n="soulHint"></p>
+      <label class="drop" data-kind="soul"><input type="file" accept="image/*"><div class="ph">🌍</div><span class="status" data-i18n="upload"></span></label>
       <div class="grid" data-profile="card">
-        <label class="full">Paese<select name="country" required></select></label>
-        <label>Età<input type="number" name="age" min="13" max="110" required></label>
-        <label>Segno zodiacale<select name="zodiac" required></select></label>
-        <label>Momento preferito<select name="moment" required></select></label>
-        <label>Iscrizione a Spotify<div class="row2"><select name="signupMonth" required></select><select name="signupYear" required></select></div></label>
+        <label class="full"><span data-i18n="country"></span><select name="country" required></select></label>
+        <label><span data-i18n="age"></span><input type="number" name="age" min="13" max="110" required></label>
+        <label><span data-i18n="zodiac"></span><select name="zodiac" required></select></label>
+        <label><span data-i18n="moment"></span><select name="moment" required></select></label>
+        <label><span data-i18n="signup"></span><div class="row2"><select name="signupMonth" required></select><select name="signupYear" required></select></div></label>
       </div>
     </div>
 
     <div class="card">
-      <span class="step">Passo 3</span>
-      <h2>I tuoi dati</h2>
-      <p class="hint">Gli stessi campi, ma su di te: servono a confermare che la card dell'altra persona parla proprio di te. Se non sai qualcosa lascia «Non so».</p>
+      <span class="step" data-i18n="step" data-n="3"></span>
+      <h2 data-i18n="selfH"></h2>
+      <p class="hint" data-i18n="selfHint"></p>
       <div class="grid" data-profile="self">
-        <label class="full">Paese in cui vivi<select name="country" required></select></label>
-        <label>Età<input type="number" name="age" min="13" max="110" required></label>
-        <label>Segno zodiacale<select name="zodiac" required></select></label>
-        <label>Momento preferito<select name="moment"></select></label>
-        <label>Iscrizione a Spotify<div class="row2"><select name="signupMonth"></select><select name="signupYear"></select></div></label>
+        <label class="full"><span data-i18n="selfCountry"></span><select name="country" required></select></label>
+        <label><span data-i18n="age"></span><input type="number" name="age" min="13" max="110" required></label>
+        <label><span data-i18n="zodiac"></span><select name="zodiac" required></select></label>
+        <label><span data-i18n="moment"></span><select name="moment"></select></label>
+        <label><span data-i18n="signup"></span><div class="row2"><select name="signupMonth"></select><select name="signupYear"></select></div></label>
       </div>
     </div>
 
     <div class="card">
-      <span class="step">Passo 4</span>
-      <h2>Come ti contatta</h2>
+      <span class="step" data-i18n="step" data-n="4"></span>
+      <h2 data-i18n="contactH"></h2>
       <div class="grid">
-        <label>Nome o nickname<input type="text" name="nickname" maxlength="40" required></label>
-        <label>Contatto<input type="text" name="contact" maxlength="120" placeholder="@instagram, Telegram, email" required></label>
+        <label><span data-i18n="nickname"></span><input type="text" name="nickname" maxlength="40" required></label>
+        <label><span data-i18n="contact"></span><input type="text" name="contact" maxlength="120" data-i18n-ph="contactPh" required></label>
       </div>
-      <label class="check"><input type="checkbox" name="consent" required><span>Il mio contatto viene mostrato solo a chi ha la mia stessa card «legame» <em>e</em> dati che coincidono in entrambe le direzioni. Posso cancellarmi quando voglio.</span></label>
-      <button class="primary" id="submit">Cerca la mia anima gemella</button>
+      <label class="check"><input type="checkbox" name="consent" required><span data-i18n-html="consent"></span></label>
+      <button class="primary" id="submit" data-i18n="submit"></button>
       <div class="error" id="form-error" hidden></div>
     </div>
   </section>
@@ -119,17 +122,17 @@
   <section id="result-view" hidden>
     <div class="card" id="result"></div>
     <div class="card">
-      <h2>Il tuo link personale</h2>
-      <p class="hint">È salvato in questo browser. Tienilo anche altrove: serve per ricontrollare o cancellarti da un altro dispositivo.</p>
-      <div class="linkbox"><input type="text" id="mylink" readonly><button class="ghost" id="copy">Copia</button></div>
+      <h2 data-i18n="linkH"></h2>
+      <p class="hint" data-i18n="linkHint"></p>
+      <div class="linkbox"><input type="text" id="mylink" readonly><button class="ghost" id="copy" data-i18n="copy"></button></div>
       <div style="display:flex; gap:8px; margin-top:16px; flex-wrap:wrap">
-        <button class="ghost" id="recheck">Ricontrolla ora</button>
-        <button class="ghost" id="delete">Cancella la mia iscrizione</button>
+        <button class="ghost" id="recheck" data-i18n="recheck"></button>
+        <button class="ghost" id="delete" data-i18n="delete"></button>
       </div>
     </div>
   </section>
 
-  <footer>Progetto indipendente, non affiliato con Spotify. Gli screenshot vengono letti nel tuo browser e non vengono caricati da nessuna parte.</footer>
+  <footer data-i18n="footer"></footer>
 </main>
 <script type="module" src="app.js"></script>
 </body>

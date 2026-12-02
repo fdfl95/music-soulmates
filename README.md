@@ -1,31 +1,35 @@
-# Anime Gemelle
+# Music Soulmates
 
-Web app statica per ritrovare la propria anima gemella musicale del Wrapped 2026.
+A static web app for finding your Spotify Wrapped 2026 "music soulmate", the person Wrapped tells you about without saying who they are.
 
-## Come funziona il match
+Available in Italian, English, Spanish, French, German, Portuguese and Dutch. The language is picked from the browser and can be changed from the menu or with `?lang=xx`.
 
-1. **Card «Il vostro legame»**: coppia di artisti (senza ordine), genere e numero di artisti in comune
-   diventano un hash SHA-256 calcolato nel browser. È la stessa per entrambe le persone.
-2. **Card «La tua anima gemella»**: descrive l'altra persona (paese, età, segno, momento d'ascolto, iscrizione).
-3. **I tuoi dati**: gli stessi campi su di te.
+## How matching works
 
-Il contatto viene rivelato solo se l'hash coincide **e** la card di A descrive B **e** quella di B descrive A
-(età ±1 anno, campi «Non so» trattati come jolly). Chi ha visto la tua card in una storia Instagram non basta a trovarti.
+1. **The shared-artists card** ("Il vostro legame" in Italian). The two artists (in any order), the shared genre and the number of artists in common are hashed with SHA-256 in the browser. Both people see the same card, so both produce the same hash.
+2. **The soulmate card**: city/country, age, zodiac sign, favourite listening time and Spotify join date of the *other* person.
+3. **About you**: the same fields, about yourself.
 
-Gli screenshot sono letti con Tesseract.js nel browser e non lasciano il dispositivo.
+A contact is revealed only when the hash matches **and** A's soulmate card describes B **and** B's describes A (age within ±1 year; "Don't know" fields act as wildcards). Seeing someone's card in an Instagram story isn't enough to find them.
 
-## Messa online
+Screenshots are read in the browser with Tesseract.js and never leave the device.
 
-1. Crea un progetto gratuito su supabase.com.
-2. SQL Editor → incolla `supabase.sql` → Run.
-3. Project Settings → API: copia URL e chiave `anon` in `config.js`.
-4. Pubblica la cartella su Netlify, Vercel, GitHub Pages o Cloudflare Pages (nessuna build).
+## Going live
 
-Senza `config.js` compilato l'app gira in modalità demo (dati solo nel browser).
-Per provarla in locale: `python3 -m http.server` nella cartella e apri http://localhost:8000.
+1. Create a free project at supabase.com.
+2. SQL Editor → paste `supabase.sql` → Run.
+3. Project Settings → API: copy the URL and the `anon` key into `config.js`.
+4. Deploy the folder to Netlify, Vercel, GitHub Pages or Cloudflare Pages (no build step).
 
-## Limiti noti
+With an empty `config.js` the app runs in demo mode (data stays in the browser).
+To try it locally: run `python3 -m http.server` in this folder and open http://localhost:8000.
 
-- Il parser della card «legame» conosce bene la frase italiana; per le altre lingue i campi vanno spesso corretti a mano.
-- Il genere fa parte della chiave: se Spotify lo traduce diversamente nelle due lingue dell'app, il match non scatta.
-- Max 25 iscrizioni per stessa card «legame»; non c'è altro rate limiting.
+## Adding a language
+
+Copy a block in `i18n.js`, translate it, and add the code to `LANGS` and `OCR_LANG`. Card parsing (`parse.js`) already recognises months, countries and zodiac signs in all seven languages.
+
+## Known limits
+
+- The shared-artists sentence is parsed reliably only in Italian, the one real card seen so far. In other languages the patterns are guesses, so users may need to correct the fields by hand.
+- The genre is part of the key: if Spotify translates it differently for two people using different app languages, they won't match.
+- Max 25 entries per shared-artists card; no other rate limiting.

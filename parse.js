@@ -18,8 +18,6 @@ export const ZODIAC = {
   aquarius:    ['acquario', 'aquarius', 'acuario', 'verseau', 'wassermann', 'aquario', 'waterman'],
   pisces:      ['pesci', 'pisces', 'piscis', 'poissons', 'fische', 'peixes', 'vissen'],
 };
-export const ZODIAC_IT = { aries: 'Ariete', taurus: 'Toro', gemini: 'Gemelli', cancer: 'Cancro', leo: 'Leone', virgo: 'Vergine',
-  libra: 'Bilancia', scorpio: 'Scorpione', sagittarius: 'Sagittario', capricorn: 'Capricorno', aquarius: 'Acquario', pisces: 'Pesci' };
 
 export const MOMENTS = {
   morning:   ['mattina', 'mattino', 'morning', 'manana', 'matin', 'morgen', 'vormittag', 'manha', 'ochtend'],
@@ -27,7 +25,6 @@ export const MOMENTS = {
   evening:   ['sera', 'serata', 'evening', 'soir', 'soiree', 'abend', 'avond'],
   night:     ['notte', 'night', 'noche', 'nuit', 'nacht', 'noite', 'late night'],
 };
-export const MOMENT_IT = { morning: 'Mattina', afternoon: 'Pomeriggio', evening: 'Sera', night: 'Notte' };
 
 // nome mese (qualsiasi lingua) -> 1..12
 const MONTHS = new Map();
@@ -54,7 +51,7 @@ const COUNTRIES = new Map();
   }
   COUNTRIES.set('usa', 'US'); COUNTRIES.set('stati uniti', 'US'); COUNTRIES.set('uk', 'GB'); COUNTRIES.set('regno unito', 'GB');
 }
-export const countryName = (code) => new Intl.DisplayNames(['it'], { type: 'region' }).of(code);
+export const countryName = (code, lang = 'en') => new Intl.DisplayNames([lang], { type: 'region' }).of(code);
 
 function findKeyword(text, dict) {
   const t = ` ${words(text)} `;
