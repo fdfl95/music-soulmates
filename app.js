@@ -18,7 +18,11 @@ const errText = (msg) => (/^(not_found|too_many)$/.test(msg) ? t(`err_${msg}`) :
 async function rpc(fn, args) {
   const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`, {
     method: 'POST',
-    headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, 'Content-Type': 'application/json' },
+    headers: {
+      apikey: SUPABASE_ANON_KEY, 'Content-Type': 'application/json',
+      // le vecchie chiavi anon sono JWT e vanno anche in Authorization; le nuove sb_publishable_ no
+      ...(SUPABASE_ANON_KEY.startsWith('eyJ') ? { Authorization: `Bearer ${SUPABASE_ANON_KEY}` } : {}),
+    },
     body: JSON.stringify(args),
   });
   const body = await res.json().catch(() => null);
