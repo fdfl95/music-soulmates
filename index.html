@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anime Gemelle</title>
+<meta name="description" content="Carica le card anima gemella del tuo Wrapped e trova chi c'è dall'altra parte.">
+<style>
+  :root {
+    --bg: #121212; --surface: #1c1c1c; --surface-2: #262626; --line: #333;
+    --text: #f2f2f2; --muted: #a6a6a6; --accent: #c8f169; --accent-ink: #14210a;
+    --warn: #ffb86b; --error: #ff7b7b; --radius: 16px;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: radial-gradient(80% 50% at 50% -10%, #2b3d16 0%, var(--bg) 60%) fixed, var(--bg);
+    color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 620px; margin: 0 auto; padding: 40px 16px 80px; }
+  h1 { font-size: clamp(2rem, 7vw, 2.8rem); line-height: 1.05; margin: 0 0 12px; letter-spacing: -0.02em; }
+  h1 span { color: var(--accent); }
+  h2 { font-size: 1.15rem; margin: 0 0 4px; }
+  p { margin: 0 0 12px; }
+  .lead { color: var(--muted); font-size: 1.05rem; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; margin-top: 20px; }
+  .step { display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+  .hint { color: var(--muted); font-size: .9rem; }
+  .drop { display: flex; align-items: center; gap: 14px; border: 1.5px dashed #4a4a4a; border-radius: 12px; padding: 14px; margin: 12px 0; cursor: pointer; transition: border-color .15s, background .15s; }
+  .drop:hover, .drop.over { border-color: var(--accent); background: #1f2a14; }
+  .drop input { display: none; }
+  .drop img { width: 54px; height: 96px; object-fit: cover; border-radius: 6px; background: var(--surface-2); flex: none; }
+  .drop .ph { width: 54px; height: 96px; border-radius: 6px; background: var(--surface-2); display: grid; place-items: center; font-size: 1.6rem; flex: none; }
+  .status { font-size: .9rem; color: var(--muted); }
+  .status.ok { color: var(--accent); } .status.err { color: var(--error); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid .full { grid-column: 1 / -1; }
+  label { display: block; font-size: .85rem; color: var(--muted); }
+  input[type=text], input[type=number], select {
+    width: 100%; margin-top: 4px; padding: 10px 12px; font: inherit; color: var(--text);
+    background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; }
+  input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+  .row2 { display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; }
+  .check { display: flex; gap: 10px; align-items: flex-start; color: var(--text); font-size: .92rem; margin-top: 14px; }
+  .check input { margin-top: 4px; accent-color: var(--accent); }
+  button { font: inherit; font-weight: 700; border: 0; border-radius: 999px; padding: 14px 22px; cursor: pointer; }
+  .primary { background: var(--accent); color: var(--accent-ink); width: 100%; margin-top: 20px; font-size: 1.05rem; }
+  .primary:disabled { opacity: .5; cursor: wait; }
+  .ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); padding: 10px 16px; font-weight: 500; }
+  .error { color: var(--error); margin-top: 12px; font-size: .92rem; }
+  .match { background: #1f2a14; border: 1px solid #4c6b22; border-radius: 12px; padding: 14px 16px; margin-top: 10px; }
+  .match b { color: var(--accent); font-size: 1.1rem; }
+  .linkbox { display: flex; gap: 8px; margin-top: 8px; }
+  .linkbox input { flex: 1; min-width: 0; font-size: .85rem; }
+  .banner { background: #2e2412; border: 1px solid #5c4520; color: var(--warn); padding: 10px 14px; border-radius: 12px; font-size: .9rem; margin-top: 20px; }
+  footer { color: #777; font-size: .8rem; margin-top: 40px; text-align: center; }
+  [hidden] { display: none !important; }
+  @media (max-width: 480px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Chi è la tua <span>anima gemella</span> musicale?</h1>
+  <p class="lead">Il Wrapped ti dice che esiste, non chi è. Carica le tue due card: se anche l'altra persona carica le sue, vi ritrovate.</p>
+  <div id="demo-banner" class="banner" hidden>Modalità demo: i dati restano in questo browser. Configura Supabase in <code>config.js</code> per metterla online.</div>
+
+  <section id="form-view">
+    <div class="card">
+      <span class="step">Passo 1</span>
+      <h2>La card «Il vostro legame»</h2>
+      <p class="hint">Quella con i due artisti, il genere e gli artisti in comune. È uguale per entrambi: è la chiave per trovarvi.</p>
+      <label class="drop" data-kind="bond"><input type="file" accept="image/*"><div class="ph">🎧</div><span class="status">Tocca per caricare lo screenshot</span></label>
+      <div class="grid">
+        <label>Primo artista<input type="text" name="artistA" required></label>
+        <label>Secondo artista<input type="text" name="artistB" required></label>
+        <label>Genere in comune<input type="text" name="genre" required></label>
+        <label>Artisti in comune<input type="number" name="count" min="1" max="999" required></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="step">Passo 2</span>
+      <h2>La card «La tua anima gemella musicale»</h2>
+      <p class="hint">Quella con città, età e segno. Descrive l'altra persona.</p>
+      <label class="drop" data-kind="soul"><input type="file" accept="image/*"><div class="ph">🌍</div><span class="status">Tocca per caricare lo screenshot</span></label>
+      <div class="grid" data-profile="card">
+        <label class="full">Paese<select name="country" required></select></label>
+        <label>Età<input type="number" name="age" min="13" max="110" required></label>
+        <label>Segno zodiacale<select name="zodiac" required></select></label>
+        <label>Momento preferito<select name="moment" required></select></label>
+        <label>Iscrizione a Spotify<div class="row2"><select name="signupMonth" required></select><select name="signupYear" required></select></div></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="step">Passo 3</span>
+      <h2>I tuoi dati</h2>
+      <p class="hint">Gli stessi campi, ma su di te: servono a confermare che la card dell'altra persona parla proprio di te. Se non sai qualcosa lascia «Non so».</p>
+      <div class="grid" data-profile="self">
+        <label class="full">Paese in cui vivi<select name="country" required></select></label>
+        <label>Età<input type="number" name="age" min="13" max="110" required></label>
+        <label>Segno zodiacale<select name="zodiac" required></select></label>
+        <label>Momento preferito<select name="moment"></select></label>
+        <label>Iscrizione a Spotify<div class="row2"><select name="signupMonth"></select><select name="signupYear"></select></div></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="step">Passo 4</span>
+      <h2>Come ti contatta</h2>
+      <div class="grid">
+        <label>Nome o nickname<input type="text" name="nickname" maxlength="40" required></label>
+        <label>Contatto<input type="text" name="contact" maxlength="120" placeholder="@instagram, Telegram, email" required></label>
+      </div>
+      <label class="check"><input type="checkbox" name="consent" required><span>Il mio contatto viene mostrato solo a chi ha la mia stessa card «legame» <em>e</em> dati che coincidono in entrambe le direzioni. Posso cancellarmi quando voglio.</span></label>
+      <button class="primary" id="submit">Cerca la mia anima gemella</button>
+      <div class="error" id="form-error" hidden></div>
+    </div>
+  </section>
+
+  <section id="result-view" hidden>
+    <div class="card" id="result"></div>
+    <div class="card">
+      <h2>Il tuo link personale</h2>
+      <p class="hint">È salvato in questo browser. Tienilo anche altrove: serve per ricontrollare o cancellarti da un altro dispositivo.</p>
+      <div class="linkbox"><input type="text" id="mylink" readonly><button class="ghost" id="copy">Copia</button></div>
+      <div style="display:flex; gap:8px; margin-top:16px; flex-wrap:wrap">
+        <button class="ghost" id="recheck">Ricontrolla ora</button>
+        <button class="ghost" id="delete">Cancella la mia iscrizione</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>Progetto indipendente, non affiliato con Spotify. Gli screenshot vengono letti nel tuo browser e non vengono caricati da nessuna parte.</footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
