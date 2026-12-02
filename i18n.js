@@ -6,7 +6,7 @@ export const OCR_LANG = { it: 'ita', en: 'eng', es: 'spa', fr: 'fra', de: 'deu',
 const S = {
   it: {
     title: 'Anime Gemelle', desc: "Carica le card anima gemella del tuo Wrapped e trova chi c'è dall'altra parte.",
-    h1: 'Chi è la tua <span>anima gemella</span> musicale?',
+    h1: 'Serena, chi è la tua <span>anima gemella</span> musicale?',
     lead: "Il Wrapped ti dice che esiste, non chi è. Carica le tue due card: se anche l'altra persona carica le sue, vi ritrovate.",
     demo: 'Modalità demo: i dati restano in questo browser. Configura Supabase in <code>config.js</code> per metterla online.',
     lang: 'Lingua', step: 'Passo {n}',
@@ -46,7 +46,7 @@ const S = {
   },
   en: {
     title: 'Music Soulmates', desc: "Upload your Wrapped soulmate cards and find out who's on the other side.",
-    h1: 'Who is your music <span>soulmate</span>?',
+    h1: 'Serena, who is your music <span>soulmate</span>?',
     lead: "Wrapped tells you they exist, not who they are. Upload your two cards: if the other person uploads theirs too, you'll find each other.",
     demo: 'Demo mode: data stays in this browser. Set up Supabase in <code>config.js</code> to put it online.',
     lang: 'Language', step: 'Step {n}',
@@ -86,7 +86,7 @@ const S = {
   },
   es: {
     title: 'Almas Gemelas', desc: 'Sube las tarjetas de alma gemela de tu Wrapped y descubre quién está al otro lado.',
-    h1: '¿Quién es tu <span>alma gemela</span> musical?',
+    h1: 'Serena, ¿quién es tu <span>alma gemela</span> musical?',
     lead: 'Wrapped te dice que existe, no quién es. Sube tus dos tarjetas: si la otra persona también sube las suyas, podréis encontraros.',
     demo: 'Modo demo: los datos se quedan en este navegador. Configura Supabase en <code>config.js</code> para publicarla.',
     lang: 'Idioma', step: 'Paso {n}',
@@ -126,7 +126,7 @@ const S = {
   },
   fr: {
     title: 'Âmes Sœurs', desc: "Importe les cartes âme sœur de ton Wrapped et découvre qui se cache de l'autre côté.",
-    h1: 'Qui est ton <span>âme sœur</span> musicale ?',
+    h1: 'Serena, qui est ton <span>âme sœur</span> musicale ?',
     lead: "Wrapped te dit qu'elle existe, pas qui elle est. Importe tes deux cartes : si l'autre personne importe aussi les siennes, vous vous retrouvez.",
     demo: 'Mode démo : les données restent dans ce navigateur. Configure Supabase dans <code>config.js</code> pour la mettre en ligne.',
     lang: 'Langue', step: 'Étape {n}',
@@ -166,7 +166,7 @@ const S = {
   },
   de: {
     title: 'Seelenverwandt', desc: 'Lade die Seelenverwandten-Karten aus deinem Wrapped hoch und finde heraus, wer auf der anderen Seite ist.',
-    h1: 'Mit wem bist du musikalisch <span>seelenverwandt</span>?',
+    h1: 'Serena, mit wem bist du musikalisch <span>seelenverwandt</span>?',
     lead: 'Wrapped verrät dir, dass es diese Person gibt, aber nicht, wer sie ist. Lade deine zwei Karten hoch: Wenn die andere Person ihre auch hochlädt, findet ihr euch.',
     demo: 'Demo-Modus: Die Daten bleiben in diesem Browser. Richte Supabase in <code>config.js</code> ein, um die App online zu stellen.',
     lang: 'Sprache', step: 'Schritt {n}',
@@ -206,7 +206,7 @@ const S = {
   },
   pt: {
     title: 'Almas Gêmeas', desc: 'Envie os cards de alma gêmea do seu Wrapped e descubra quem está do outro lado.',
-    h1: 'Quem é a sua <span>alma gêmea</span> musical?',
+    h1: 'Serena, quem é a sua <span>alma gêmea</span> musical?',
     lead: 'O Wrapped diz que ela existe, mas não quem é. Envie seus dois cards: se a outra pessoa também enviar os dela, vocês se encontram.',
     demo: 'Modo demo: os dados ficam neste navegador. Configure o Supabase em <code>config.js</code> para colocar online.',
     lang: 'Idioma', step: 'Passo {n}',
@@ -246,7 +246,7 @@ const S = {
   },
   nl: {
     title: 'Zielsverwanten', desc: 'Upload de zielsverwant-kaarten uit je Wrapped en ontdek wie er aan de andere kant zit.',
-    h1: 'Wie is jouw muzikale <span>zielsverwant</span>?',
+    h1: 'Serena, wie is jouw muzikale <span>zielsverwant</span>?',
     lead: 'Wrapped vertelt je dat die persoon bestaat, niet wie het is. Upload je twee kaarten: als de ander dat ook doet, vinden jullie elkaar.',
     demo: 'Demomodus: gegevens blijven in deze browser. Stel Supabase in via <code>config.js</code> om de app online te zetten.',
     lang: 'Taal', step: 'Stap {n}',
